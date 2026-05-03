@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+
+<style>
+body{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    height:100vh;
+    margin:0;
+    background:#f4f4f4;
+}
+
+/* CONTENEDOR */
+#login-container{
+    width:90%;
+    max-width:400px;
+    background-color: rgb(5, 90, 237);
+    border-radius:10px;
+    padding:20px;
+    box-sizing:border-box;
+}
+
+/* TITULO */
+#login-container h2{
+    background-color: aliceblue;
+    text-align:center;
+    padding:10px;
+    border-radius:5px;
+}
+
+/* INPUTS */
+input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border-radius:5px;
+    border:1px solid #ccc;
+    box-sizing:border-box;
+}
+
+/* BOTONES */
+button{
+    width:100%;
+    padding:10px;
+    margin-top:8px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+/* MENSAJE */
+#mensaje{
+    margin-top:10px;
+    text-align:center;
+}
+
+/* RESPONSIVE EXTRA */
+@media (max-width:480px){
+    #login-container{
+        padding:15px;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<div id="login-container">
+    <h2>LOGIN</h2>
+
+    <input type="text" id="usuario" placeholder="Ingrese su usuario">
+    <input type="password" id="password" placeholder="Ingrese su contraseña">
+
+    <button onclick="validarlogin()">Ingresar</button>
+    <button type="reset">Cancelar</button>
+
+    <div id="mensaje"></div>
+</div>
+
+<script>
+function validarlogin(){
+    var usuario = document.getElementById("usuario").value;
+    var password = document.getElementById("password").value;
+    var mensaje = document.getElementById("mensaje");
+
+    const usuariocorrecto = "insano";
+    const passwordcorrecto = "boff";
+
+    if (usuario === usuariocorrecto && password === passwordcorrecto){
+        mensaje.innerHTML = "Acceso correcto";
+        window.location.href = "html/ia.html";
+    } else {
+        mensaje.innerHTML = "Usuario o clave incorrecto";
+    }
+}
+</script>
+
+</body>
+</html>

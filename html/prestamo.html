@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Préstamo IA</title>
+
+<style>
+body {
+    background: linear-gradient(135deg, #0f172a, #020617);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #e2e8f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+}
+
+/* Contenedor tipo IA */
+.container {
+    background: rgba(15, 23, 42, 0.85);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.2);
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+}
+
+/* Título estilo IA */
+.container::before {
+    content: "💰 PRÉSTAMO IA";
+    display: block;
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #22d3ee;
+    text-shadow: 0 0 10px #22d3ee;
+}
+
+/* Inputs */
+input {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    border: none;
+    background: #020617;
+    color: #e2e8f0;
+    font-size: 15px;
+    box-shadow: inset 0 0 10px rgba(0,255,255,0.2);
+}
+
+/* Resultados estilo IA */
+.resultado {
+    color: #22c55e;
+    font-family: monospace;
+    border-left: 3px solid #22c55e;
+}
+
+/* Botón */
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    background: linear-gradient(90deg, #06b6d4, #3b82f6);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #06b6d4;
+}
+
+/* Placeholder */
+::placeholder {
+    color: #94a3b8;
+}
+
+@media (max-width: 480px){
+
+    .container{
+        padding:20px;
+    }
+
+    input{
+        padding:12px;
+        font-size:14px;
+    }
+
+    button{
+        padding:12px;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <input type="text" id="nombre" placeholder="Nombre del solicitante">
+    <input type="number" id="monto" placeholder="Monto del préstamo">
+    <input type="number" id="interes" placeholder="Interés anual (%)">
+    <input type="number" id="meses" placeholder="Plazo en meses">
+
+    <input type="text" id="cuota" class="resultado" placeholder="Cuota mensual" readonly>
+    <input type="text" id="total" class="resultado" placeholder="Total a pagar" readonly>
+    <input type="text" id="intereses" class="resultado" placeholder="Intereses pagados" readonly>
+
+    <button onclick="calcular()">Calcular</button>
+</div>
+
+<script>
+function calcular() {
+    let monto = parseFloat(document.getElementById("monto").value);
+    let interes = parseFloat(document.getElementById("interes").value) / 100 / 12;
+    let meses = parseInt(document.getElementById("meses").value);
+
+    if (!monto || !interes || !meses) {
+        alert("Llena todos los campos, nojoda");
+        return;
+    }
+
+    let cuota = (monto * interes) / (1 - Math.pow(1 + interes, -meses));
+    let total = cuota * meses;
+    let interesesPagados = total - monto;
+
+    let formatoCOP = new Intl.NumberFormat('es-CO', {
+        style: 'currency',
+        currency: 'COP',
+        minimumFractionDigits: 0
+    });
+
+    document.getElementById("cuota").value = formatoCOP.format(cuota);
+    document.getElementById("total").value = formatoCOP.format(total);
+    document.getElementById("intereses").value = formatoCOP.format(interesesPagados);
+}
+</script>
+
+</body>
+</html>

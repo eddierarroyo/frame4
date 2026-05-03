@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENA IA</title>
+    
+
+<style>
+body {
+    background: linear-gradient(135deg, #0f172a, #020617);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #e2e8f0;
+    display: flex;
+    margin: 0;
+    min-height: 100vh;
+    flex-wrap: wrap; /* 👈 clave */
+}
+
+/* Contenedor del formulario */
+form {
+    background: rgba(15, 23, 42, 0.85);
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.2);
+    width: 100%;
+    max-width: 300px; /* 👈 no más de esto */
+    margin: 20px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+}
+
+/* Campo de resultado (respuesta IA) */
+input[name="resultado"] {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    border: none;
+    background: #020617;
+    color: #22c55e;
+    font-size: 15px;
+    
+    /* estilo tipo IA */
+    font-family: monospace;
+    letter-spacing: 1px;
+    line-height: 1.4;
+    
+    /* efecto typing */
+    border-left: 3px solid #22c55e;
+}
+
+/* Campo de entrada */
+input[name="operando1"] {
+    width: 100%;
+    padding: 15px;
+    border-radius: 10px;
+    border: none;
+    margin-bottom: 15px;
+    background: #020617;
+    color: #e2e8f0;
+    font-size: 16px;
+    box-shadow: inset 0 0 10px rgba(0,255,255,0.2);
+}
+
+/* Botones */
+input[type="button"],
+input[type="reset"] {
+    padding: 12px 20px;
+    margin: 5px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+/* Botón preguntar */
+input[name="suma"] {
+    background: linear-gradient(90deg, #06b6d4, #3b82f6);
+    color: white;
+}
+
+input[name="suma"]:hover {
+    box-shadow: 0 0 15px #06b6d4;
+    transform: scale(1.05);
+}
+
+/* Botón borrar */
+input[type="reset"] {
+    background: #ef4444;
+    color: white;
+}
+
+input[type="reset"]:hover {
+    box-shadow: 0 0 15px #ef4444;
+    transform: scale(1.05);
+}
+
+/* Placeholder */
+::placeholder {
+    color: #94a3b8;
+}
+
+/* Efecto tipo IA (animación suave) */
+form::before {
+    content: "🤖 EDDIER IA";
+    display: block;
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #22d3ee;
+    text-shadow: 0 0 10px #22d3ee;
+}
+
+#chat {
+    height: 250px;
+    overflow-y: auto;
+    background: #020617;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    text-align: left;
+    font-size: 14px;
+}
+
+.mensaje-user {
+    color: #38bdf8;
+    margin: 5px 0;
+}
+
+.mensaje-bot {
+    color: #22c55e;
+    margin: 5px 0;
+    font-family: monospace;
+}
+
+#sidebar {
+    width: 220px;
+    background: #020617;
+    padding: 20px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.5);
+}
+
+#sidebar h3 {
+    color: #22d3ee;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+#sidebar a {
+    display: block;
+    color: #e2e8f0;
+    text-decoration: none;
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+#sidebar a:hover {
+    background: #06b6d4;
+    transform: translateX(5px);
+}
+
+#contenido {
+    flex: 2;
+    min-width: 300px;
+    height: 100vh;
+    border: none;
+}
+
+@media (max-width: 768px) {
+
+    body {
+        flex-direction: column;
+    }
+
+    #sidebar {
+        width: 100%;
+        display: flex;
+        justify-content: space-around;
+        padding: 10px;
+    }
+
+    #sidebar h3 {
+        display: none; /* quita ese título estorboso */
+    }
+
+    #sidebar a {
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    #contenido {
+        width: 100%;
+        height: 300px; /* 👈 no te coma toda la pantalla */
+    }
+
+    form {
+        width: 90%;
+        margin: 10px auto;
+    }
+
+    #chat {
+        height: 200px;
+    }
+}
+</style>
+
+
+</head>
+<body>
+
+    <div id="sidebar">
+    <h3>📂 Menú</h3>
+    <a href="music.html" target="contenido">🎵 Música</a>
+    <a href="prestamo.html" target="contenido">💰 Préstamo</a>
+    <a href="calcula.html" target="contenido">➕ Calculadora</a>
+</div>
+
+<iframe name="contenido" id="contenido"></iframe>
+
+    <form name="calc">
+        <br>
+        <div id="chat"></div>
+        <br/>
+
+        <input type="text" name="operando1" size="100" placeholder="preguntar a Eddier IA">
+    
+        <input type="button" name="suma" value="preguntar" onclick="calcular()">
+        
+        <input type="reset" value="borrar">
+        
+    </form>
+    
+
+    <script>
+        function calcular(){
+        var operando1=document.calc.operando1.value;
+         var chat = document.getElementById("chat");
+
+          chat.innerHTML += "<div class='mensaje-user'>🧑‍💻: " + operando1 + "</div>";
+
+    var result = "No entiendo esa pregunta 🤔";
+
+
+        if(operando1=="hola"){
+            var result="holaaa en que te puedo ayudar pai?";
+
+        }
+
+         if(operando1=="jue"){
+            var result="hablalo!!";
+
+        }
+
+         if(operando1=="que es el sena"){
+            var result="es una institución pública colombiana, adscrita al Ministerio del Trabajo, que brinda formación técnica y tecnológica gratuita para el trabajo";
+
+        }
+
+        if(operando1=="cuando se fundo el sena"){
+            var result="El Servicio Nacional de Aprendizaje (SENA) fue fundado el 21 de junio de 1957 mediante el Decreto Ley 118. Nació durante el gobierno de la Junta Militar, tras la renuncia de Gustavo Rojas Pinilla, con el objetivo de brindar formación profesional a trabajadores, jóvenes y adultos en diversos sectores";
+
+        }
+
+         if(operando1=="cuantas sedes tiene el sena"){
+            var result="El SENA cuenta con 33 regionales (una por departamento y una especial en el Distrito Capital) y 118 centros de formación distribuidos por todo el territorio colombiano. Estos centros ofrecen formación profesional integral en diversas áreas, organizados en subzonas que cubren todo el país";
+
+        }
+
+         if(operando1=="que programas de formacion brinda el sena"){
+            var result="El SENA ofrece formación gratuita en niveles técnico, tecnológico, operario, auxiliar y profundizaciones técnicas, además de cursos cortos complementarios e idiomas. Las áreas abarcan sectores como tecnología (software, animación), administración, salud, construcción, industria, agricultura y turismo. La oferta se imparte en modalidades presencial y virtual";
+
+        }
+
+        if(operando1=="cada cuanto son las inscripciones en el sena"){
+            var result="El SENA realiza generalmente cuatro convocatorias principales al año para formación presencial y a distancia (trimestrales). Además, ofrece convocatorias virtuales (generalmente cuatro) y, en ocasiones, ofertas especiales o de baja demanda durante el año.";
+
+        }
+
+         if(operando1=="cuantos estudiantes tiene el sena"){
+            var result="El SENA (Servicio Nacional de Aprendizaje) cuenta con una cobertura masiva en Colombia, atendiendo anualmente a más de 8 millones de aprendices. Estas cifras incluyen tanto la formación titulada (técnicos y tecnólogos) como la formación complementaria, presencial y virtual";
+
+        }
+
+         if(operando1=="quien fundo el sena"){
+            var result="El SENA fue creado por el economista y abogado cartagenero Rodolfo Martínez Tono el 21 de junio de 1957, mediante el Decreto Ley 118. Martínez Tono impulsó la institución para brindar formación técnica laboral y mejorar el empleo, con el apoyo de la Organización Internacional del Trabajo (OIT), sindicatos y empresarios";
+
+        }
+
+        if(operando1=="cuantos instructores tiene el sena"){
+            var result="El SENA cuenta con una planta de personal de cerca de 6.904 cargos, incluyendo administrativos y de formación. Sin embargo, la entidad opera con un alto número de contratistas, superando los 17.000 instructores. Para el año 2026, se preparan nuevas contrataciones a través del Banco de Instructores SENA. ";
+
+        }
+
+         if(operando1=="que es todo lo que cuenta el sena"){
+            var result="Formación Profesional Integral: Programas técnicos, tecnológicos y operarios en áreas como industria, agro, servicios y tecnología, con un enfoque de aprender haciendo Modalidades Flexible: Formación presencial, virtual y a distancia, facilitando el acceso desde cualquier región de Colombia Fondo Emprender: Apoyo financiero y de asesoría para la creación de nuevas empresas"
+
+
+
+        }
+
+         if(operando1=="cual es la mision del sena"){
+            var result="Formar trabajadores competentes que contribuyan al desarrollo social, económico y tecnológico del país.";
+
+        }
+
+         if(operando1=="cual es la visión del SENA"){
+            var result="Ser una entidad líder en formación profesional integral, reconocida a nivel nacional e internacional.";
+
+        }
+
+          if(operando1=="que es la etapa lectiva y productiva"){
+            var result="Lectiva: formación teórica Productiva: práctica en empresa o proyecto real"
+
+        }
+
+          if(operando1=="que es el reglamento del aprendiz"){
+            var result="Es el conjunto de normas que regulan el comportamiento en el SENA.";
+
+        }
+
+          if(operando1=="que es Sofia Plus"){
+            var result="Es la plataforma donde se realizan inscripciones y seguimiento académico";
+
+        }
+
+          if(operando1=="tipos de formacion"){
+            var result="Técnica (1–2 años)Tecnológica (2–3 años)complementaria (cursos cortos)Especializaciones tecnológicas";
+
+        }
+
+        if(operando1=="quiero calcular porcentaje"){
+    window.location.href = "prestamo.html";
+}
+
+     if(operando1=="quiero escuchar musica"){
+    window.location.href = "index.html";
+}
+
+ 
+        if(operando1=="quiero sacar una suma"){
+    window.location.href = "calcula.html";
+}
+
+
+ if(operando1==""){
+    var result="oe la pregunta me la imagino?"
+}
+
+
+   
+        
+  chat.innerHTML += "<div class='mensaje-bot'>🤖: " + result + "</div>";
+
+    // Limpiar input
+    document.calc.operando1.value = "";
+
+    // Scroll automático hacia abajo
+    chat.scrollTop = chat.scrollHeight;
+
+        
+        
+        document.calc.resultado.value=result;
+
+    }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clone Spotify UI</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+body{
+    margin:0;
+    background: #3f3f3f;
+    backdrop-filter: blur(3px);
+    color:white;
+}
+
+.container-main{
+    display:flex;
+    min-height:100vh;
+}
+
+/* Sidebar */
+.sidebar{
+    width:260px;
+    background:#111;
+    padding:20px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+
+
+/* Main */
+.main{
+    flex:1;
+    padding:20px;
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.bg-disc{
+    position:absolute;
+    width:1200px;
+    opacity:0.2;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, -50%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.topbar{
+    display:flex;
+    justify-content:center;
+    margin-bottom:20px;
+}
+
+.search{
+    width:300px;
+    padding:8px;
+    border-radius:20px;
+    border:none;
+}
+
+.albums{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    flex-wrap:wrap;
+    gap:15px;
+    justify-content:end;
+    align-items:center;
+    margin-top:40px;
+    padding: 10px;
+    justify-items: center;
+    padding-right:80px;
+    padding-bottom: 120px;
+    position: relative;
+    z-index: 2;
+}
+
+.album{
+    width:120px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+
+
+}
+
+.album img{
+    width:120px;
+    height:120px;
+    object-fit:cover;
+    border-radius:50%;
+    display: block;
+    transition: 0.3s;
+}
+
+.album:hover img{
+    transform:scale(1.1);
+}
+
+.play-btn{
+    margin-top:10px;
+    width:80%;
+    background:#1db954;
+    border:none;
+    padding:6px;
+    border-radius:20px;
+    font-size:12px;
+    color:white;
+}
+
+.footer{
+    background: #000;
+    color: #b3b3b3;
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    flex-wrap: wrap;
+    margin-top: 100px;
+    gap: 20px;
+}
+
+.footer-col{
+    flex:1 1 150px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+}
+
+.footer-col h6{
+    color: white;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.footer-col p{
+    margin: 0;
+    cursor: pointer;
+}
+
+.footer-col p:hover{
+    color: white;
+}
+
+.social{
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.social i{
+    background: #222;
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.social i:hover{
+    background: #1db954;
+}
+
+.search-container{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:#222;
+    padding:5px 15px;
+    border-radius:30px;
+}
+
+.home-icon{
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.home-icon:hover{
+    color:#1db954;
+}
+
+.search{
+    border:none;
+    outline:none;
+    background:transparent;
+    color:white;
+}
+
+
+.player{
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(20px);
+    border-radius:20px;
+    padding:15px;
+    width:230px;
+    color:white;
+}
+
+.player img{
+    width:100%;
+    border-radius:15px;
+}
+
+.player h5{
+    margin-top:10px;
+    font-size:14px;
+    text-align:left;
+}
+
+.player p{
+    font-size:12px;
+    color:#ccc;
+    text-align:left;
+    margin-bottom:5px;
+}
+
+/* CONTROLES */
+.controls{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:15px;
+    margin:10px 0;
+}
+
+.controls button{
+    background:none;
+    border:none;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+#playBtn{
+    font-size:22px;
+}
+
+/* BARRA DE PROGRESO */
+.progress{
+    width:100%;
+    height:4px;
+    background:#555;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.progress-bar{
+    height:4px;
+    width:0%;
+    background:white;
+    border-radius:5px;
+}
+
+/* TIEMPO */
+.time{
+    display:flex;
+    justify-content:space-between;
+    font-size:10px;
+    color:#ccc;
+    margin-top:5px;
+}
+
+/* AIRPLAY */
+.airplay{
+    margin-top:10px;
+    background:rgba(255,255,255,0.1);
+    padding:5px;
+    border-radius:10px;
+    text-align:center;
+    font-size:12px;
+}
+
+
+.playlist{
+    width:100%;
+    margin-top:20px;
+}
+
+.song{
+    padding:10px;
+    border-radius:8px;
+    font-size:13px;
+    cursor:pointer;
+    transition:0.3s;
+    color:#ccc;
+}
+
+/* hover */
+.song:hover{
+    background:#222;
+    color:white;
+}
+
+/* canción activa */
+.song.active{
+    background:#1db954;
+    color:white;
+    font-weight:bold;
+}
+
+
+.lyrics-box{
+    background:#e5e5e5;
+    color:black;
+    padding:20px;
+    border-radius:10px;
+    width:100%;
+    max-width: 400px;
+    margin: auto;
+    position:relative;
+    top:0;
+    right:0;
+    z-index:3;
+}
+
+.lyrics-header{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:15px;
+}
+
+.lyrics-header img{
+    width:40px;
+    height:40px;
+    border-radius:5px;
+}
+
+.lyrics-header h6{
+    margin:0;
+    font-size:14px;
+    font-weight:bold;
+}
+
+.lyrics-header p{
+    margin:0;
+    font-size:12px;
+    color:#555;
+}
+
+.lyrics-content{
+    font-size:20px;
+    font-weight:bold;
+    line-height:1.4;
+}
+
+
+
+.carousel {
+    width: 100%;
+    max-width:900px;
+}
+
+.carousel img{
+    height: clamp(180px, 40vw, 350px);
+    object-fit: cover;
+}
+
+.recomendado{
+    margin-top: 30px;
+}
+
+.rec-header{
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    margin-bottom:15px;
+}
+
+.rec-header h5{
+    font-weight:bold;
+}
+
+.rec-header span{
+    color:#1db954;
+    cursor:pointer;
+    font-size:14px;
+}
+
+.rec-grid{
+    display:flex;
+    gap:15px;
+    overflow-x:auto; /* 👈 clave */
+     scroll-snap-type: x mandatory;
+}
+
+.rec-card{
+    background:#181818;
+    padding:8px;
+    border-radius:10px;
+    transition:0.3s;
+    cursor:pointer;
+    width: 150px;
+    min-width: 140px;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+}
+
+.rec-card img{
+    width:100%;
+    height:90px;
+    object-fit:cover;
+    border-radius:8px;
+}
+
+.rec-card h6{
+    margin:0;
+    font-size:14px;
+}
+
+.rec-card p{
+    margin:0;
+    font-size:12px;
+    color:#aaa;
+}
+
+.rec-card:hover{
+    background:#282828;
+    transform: translateY(-5px);
+}
+
+.lanzamientos{
+    margin-top: 40px;
+}
+
+/* ================= RESPONSIVE PRO ================= */
+@media (max-width: 768px){
+
+    body{
+        overflow-x: hidden;
+    }
+
+    .container-main{
+        flex-direction: column;
+    }
+
+    /* Sidebar */
+    .sidebar{
+        width:100%;
+        flex-direction: row;
+        overflow-x: auto;
+        justify-content: flex-start;
+        gap:15px;
+        padding: 10px;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+    }
+.playlist{
+        display: none; /* 👈 desaparece esa lista gigante */
+    }
+    /* Player */
+   .player{
+        width: 100%;
+    }
+
+    /* Main */
+    .main{
+         width: 100%;
+    }
+
+    /* Carousel */
+    .carousel{
+        width:100%;
+    }
+
+    .carousel img{
+        height:200px;
+        object-fit: cover;
+    }
+
+    /* Recomendados */
+   .rec-grid{
+    display:flex;
+    gap:10px;
+    overflow-x:auto;
+}
+
+.rec-card{
+    min-width: 130px;
+}
+
+    /* Albums */
+       .albums{
+        grid-template-columns: repeat(2, 1fr);
+        gap:10px;
+    }
+    
+     .album img{
+        width:100px;
+        height:100px;
+    }
+
+    /* Lyrics */
+   .lyrics-box{
+    width:100%;
+    margin-top:20px;
+}
+
+    /* Footer */
+    .footer{
+        flex-direction: column;
+        gap:20px;
+        padding:20px;
+    }
+
+    .footer-col{
+        align-items: flex-start;
+    }
+}
+
+.titulo-seccion{
+     font-size: clamp(18px, 2.5vw, 26px);
+     margin: 20px 10px;
+    font-weight: bold;
+    margin: 30px 0 15px 20px;
+    color: #ffffff;
+    position: relative;
+    letter-spacing: 1px;
+}
+
+/* línea decorativa */
+.titulo-seccion::after{
+    content: "";
+    display: block;
+    width: 50px;
+    height: 3px;
+    background: #1db954;
+    margin-top: 5px;
+    border-radius: 5px;
+    box-shadow: 0 0 10px #1db954;
+}
+
+/* efecto glow suave */
+.titulo-seccion:hover{
+    color: #1db954;
+    text-shadow: 0 0 10px #1db954;
+    transition: 0.3s;
+}
+</style>
+</head>
+<body>
+
+<div class="container-main">
+
+   <div class="sidebar">
+
+  <div class="player">
+    <img id="cover" src="../img/Blessd cantante.jpg">
+    
+    <h5 id="title">NUEVA YORK</h5>
+    <p id="artist">Bad Bunny</p>
+
+    <audio id="audio" src="../musica/CACHOS  BLESSD ( E.M.H.D.M ).mp3"></audio>
+
+    <div class="controls">
+        <button onclick="prev()"><i class="fas fa-backward"></i></button>
+        <button onclick="playPause()" id="playBtn"><i class="fas fa-play"></i></button>
+        <button onclick="next()"><i class="fas fa-forward"></i></button>
+    </div>
+
+    <div class="time">
+        <span id="current">0:00</span>
+        <span id="duration">0:00</span>
+    </div>
+
+    <div class="progress" onclick="setProgress(event)">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="airplay">
+        <i class="fas fa-broadcast-tower"></i> AirPlay
+    </div>
+  </div>
+
+<div class="playlist" id="playlist">
+    <div class="song active"
+        data-src="../musica/CACHOS  BLESSD ( E.M.H.D.M ).mp3"
+        data-title="Cachos"
+        data-artist="Blessd"
+        data-cover="../img/elbendi.jpg">
+        1. Cachos
+    </div>
+
+    <div class="song"
+        data-src="../musica/J Alvarez, Ñejo & Dalmata - Sexo Sudor y Calor [Video Oficial].mp3"
+        data-title="sexo"
+        data-artist="alvarez"
+        data-cover="../img/alvarez.jpg">
+        2. Sexo
+    </div>
+
+    <div class="song"
+        data-src="../musica/Camuflaje Remix - Alexis y Fido Feat Arcangel y De La Ghetto.mp3"
+        data-title="Camuflaje"
+        data-artist="Arcangel"
+        data-cover="../img/arca.jpg">
+        3. camiflaje
+    </div>
+
+    <div class="song"
+        data-src="../musica/04 - Se Reveló - Luigi 21 Plus   El Patán.mp3"
+        data-title="se revelo"
+        data-artist="Luigi"
+        data-cover="../img/El Patán de Luigi 21 Plus en Apple Music.jpg">
+        4. se revelo
+    </div>
+
+     <div class="song"
+        data-src="../musica/El Afinaito - Sangre De Mi Sangre (Audio)  Champetas Viejas.mp3"
+        data-title="sangre de mi sangre"
+        data-artist="el afinao"
+        data-cover="../img/afinao.jpg">
+        5. sangre del afinaito
+    </div>
+
+    <div class="song"
+        data-src="../musica/FAUSTINO - BLESSD  GEEZYDEE  CARABIN3 (Video Oficial).mp3"
+        data-title="faustino"
+        data-artist="blessd"
+        data-cover="../img/afinao.jpg">
+        6. faustino
+    </div>
+
+    <div class="song"
+        data-src="../musica/KRIS R  GEEZYDEE - TUKI TUKI  (VIDEO OFICIAL).mp3"
+        data-title="tuki tuki"
+        data-artist="kris R"
+        data-cover="../img/afinao.jpg">
+        7. tuki tuki
+    </div>
+
+    <div class="song"
+        data-src="../musica/Ryan Castro, Feid - Monastery (Vídeo Oficial).mp3"
+        data-title="Monastery"
+        data-artist="ryan Castro"
+        data-cover="../img/afinao.jpg">
+        8. Monastery
+    </div>
+
+    <div class="song"
+        data-src="../musica/SUPERSTAR  BLESSD ( E.M.H.D.M ).mp3"
+        data-title="SUPERSTAR"
+        data-artist="el afinao"
+        data-cover="../img/elbendi.jpg">
+        9. SUPERSTAR
+    </div>
+
+    <div class="song"
+        data-src="../musica/Tu Cuerpo Me Llama Remix (Video Oficial) - Reykon Feat. Los Mortal Kombat.mp3"
+        data-title="tu Cuerpo me llama"
+        data-artist="el afinao"
+        data-cover="../img/afinao.jpg">
+        10. tu cuerpo me llama
+    </div>
+    
+</div>
+
+</div>
+
+    <div class="main">
+
+       <div class="topbar">
+    <div class="search-container">
+        <i class="fas fa-home home-icon"></i>
+        <input class="search" placeholder="Buscar...">
+    </div>
+</div>
+
+
+<div id="carouselExample" class="carousel slide mb-4" data-bs-ride="carousel">
+  <div class="carousel-inner">
+
+    <div class="carousel-item active">
+      <img src="../img/blessd.png" class="d-block w-100 rounded">
+    </div>
+
+    <div class="carousel-item">
+      <img src="../img/alvarez.jpg" class="d-block w-100 rounded">
+    </div>
+
+    <div class="carousel-item">
+      <img src="../img/arca.jpg" class="d-block w-100 rounded">
+    </div>
+
+  </div>
+
+  <!-- botones -->
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</div>
+
+<div class="recomendado">
+    <div class="rec-header">
+        <h5>Recomendado para ti</h5>
+        <span>Ver todo</span>
+    </div>
+
+    <div class="rec-grid">
+
+        <div class="rec-card">
+            <img src="../img/blessd.png">
+            <h6>Flow Urbano</h6>
+            <p>50 canciones</p>
+        </div>
+
+        <div class="rec-card">
+            <img src="../img/afinao.jpg">
+            <h6>Champeta vieja</h6>
+            <p>40 canciones</p>
+        </div>
+
+        <div class="rec-card">
+            <img src="../img/arca.jpg">
+            <h6>Trap duro</h6>
+            <p>60 canciones</p>
+        </div>
+
+        <div class="rec-card">
+            <img src="../img/alvarez.jpg">
+            <h6>Reggaeton old</h6>
+            <p>35 canciones</p>
+        </div>
+
+         <div class="rec-card">
+            <img src="../img/alvarez.jpg">
+            <h6>Reggaeton old</h6>
+            <p>35 canciones</p>
+        </div>
+
+         <div class="rec-card">
+            <img src="../img/alvarez.jpg">
+            <h6>Reggaeton old</h6>
+            <p>35 canciones</p>
+        </div>
+
+         <div class="rec-card">
+            <img src="../img/alvarez.jpg">
+            <h6>Reggaeton old</h6>
+            <p>35 canciones</p>
+        </div>
+        
+
+    </div>
+
+    <div class="lanzamientos">
+    <div class="rec-header">
+        <h5>Nuevos lanzamientos</h5>
+        
+    </div>
+
+    <div class="rec-grid">
+
+        <div class="rec-card">
+            <img src="../img/Blessd cantante.jpg">
+            <h6>Nuevo Flow</h6>
+            <p>Blessd</p>
+        </div>
+
+        <div class="rec-card">
+            <img src="../img/maluma.webp">
+            <h6>Fresh Reggaeton</h6>
+            <p>Maluma</p>
+        </div>
+
+        <div class="rec-card">
+            <img src="../img/arca.jpg">
+            <h6>Trap 2024</h6>
+            <p>Arcangel</p>
+        </div>
+
+        <div class="rec-card">
+            <img src="../img/alvarez.jpg">
+            <h6>Old pero nuevo</h6>
+            <p>J Alvarez</p>
+        </div>
+
+        <div class="rec-card">
+            <img src="../img/alvarez.jpg">
+            <h6>Old pero nuevo</h6>
+            <p>J Alvarez</p>
+        </div>
+
+        <div class="rec-card">
+            <img src="../img/alvarez.jpg">
+            <h6>Old pero nuevo</h6>
+            <p>J Alvarez</p>
+        </div>
+
+        <div class="rec-card">
+            <img src="../img/alvarez.jpg">
+            <h6>Old pero nuevo</h6>
+            <p>J Alvarez</p>
+        </div>
+
+        <div class="rec-card">
+            <img src="../img/alvarez.jpg">
+            <h6>Old pero nuevo</h6>
+            <p>J Alvarez</p>
+        </div>
+
+    </div>
+</div>
+</div>
+
+
+
+<div class="lyrics-box">
+    <div class="lyrics-header">
+        <img src="../img/elbendi.jpg" id="lyricsCover">
+        <div>
+            <h6 id="lyricsTitle">Cachos</h6>
+            <p id="lyricsArtist">Blessd</p>
+        </div>
+    </div>
+
+    <div class="lyrics-content" id="lyricsText">
+        Desvelarme solo aquí está cabrón (aquí está cabrón)<br>
+        Pero por lo menos ya no siento amor (ya no siento amor), ey<br>
+        Vivir la vida sin ti, lo mejor que me pasó (pasó)
+    </div>
+</div>
+
+
+        <div class="albums">
+<h4 class="titulo-seccion">🎵 Mis Canciones</h4>
+            <div class="album">
+                <img src="../img/blessd.png">
+                <button class="play-btn">Play</button>
+            </div>
+
+            <div class="album">
+                <img src="../img/afinao.jpg">
+                <button class="play-btn">Play</button>
+            </div>
+
+            <div class="album">
+                <img src="../img/maluma.webp">
+                <button class="play-btn">Play</button>
+            </div>
+
+            <div class="album">
+                <img src="../img/ñejo.jpg">
+                <button class="play-btn">Play</button>
+            </div>
+
+             <div class="album">
+                <img src="../img/El Patán de Luigi 21 Plus en Apple Music.jpg">
+                <button class="play-btn">Play</button>
+            </div>
+
+            <div class="album">
+                <img src="../img/arca.jpg">
+                <button class="play-btn">Play</button>
+            </div>
+
+             <div class="album">
+                <img src="../img/alvarez.jpg">
+                <button class="play-btn">Play</button>
+            </div>
+
+            <div class="album">
+                <img src="../img/Blessd cantante.jpg">
+                <button class="play-btn">Play</button>
+            </div>
+
+            
+
+        </div>
+
+        <div class="footer">
+    <div class="footer-col">
+        <h6>Compañía</h6>
+        <p>Acerca de</p>
+        <p>Empleo</p>
+        <p>For the Record</p>
+    </div>
+
+    <div class="footer-col">
+        <h6>Comunidades</h6>
+        <p>Para artistas</p>
+        <p>Desarrolladores</p>
+        <p>Publicidad</p>
+        <p>Inversionistas</p>
+        <p>Proveedores</p>
+    </div>
+
+    <div class="footer-col">
+        <h6>Enlaces útiles</h6>
+        <p>Ayuda</p>
+        <p>App móvil gratis</p>
+        <p>Contenido popular</p>
+        <p>Importar música</p>
+    </div>
+
+    <div class="footer-col">
+        <h6>Planes de Spotify</h6>
+        <p>Premium Individual</p>
+        <p>Premium Duo</p>
+        <p>Premium Familiar</p>
+        <p>Premium Estudiantes</p>
+    </div>
+
+    <div class="social">
+        <i class="fab fa-instagram"></i>
+        <i class="fab fa-twitter"></i>
+        <i class="fab fa-facebook"></i>
+    </div>
+</div>
+
+    </div>
+
+</div>
+
+
+<script>
+    let audio = document.getElementById("audio");
+let playBtn = document.getElementById("playBtn");
+let songs = document.querySelectorAll(".song");
+
+let index = 0;
+
+// activar primera canción automáticamente
+window.onload = () => {
+    songs[0].click();
+};
+
+songs.forEach((song, i) => {
+    song.addEventListener("click", () => {
+
+        // quitar clase activa
+        songs.forEach(s => s.classList.remove("active"));
+        song.classList.add("active");
+
+        // sacar datos del HTML
+        let src = song.dataset.src;
+        let title = song.dataset.title;
+        let artist = song.dataset.artist;
+        let cover = song.dataset.cover;
+
+        // cargar en el player
+        document.getElementById("title").innerText = title;
+        document.getElementById("artist").innerText = artist;
+        document.getElementById("cover").src = cover;
+
+        audio.src = src;
+        audio.play();
+
+        playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+
+        index = i;
+    });
+});
+
+// botones
+function playPause(){
+    if(audio.paused){
+        audio.play();
+        playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+    } else {
+        audio.pause();
+        playBtn.innerHTML = '<i class="fas fa-play"></i>';
+    }
+}
+
+function next(){
+    index = (index + 1) % songs.length;
+    songs[index].click();
+}
+
+function prev(){
+    index = (index - 1 + songs.length) % songs.length;
+    songs[index].click();
+}
+
+audio.addEventListener("timeupdate", () => {
+    let current = audio.currentTime;
+    let duration = audio.duration;
+
+    // actualizar barra
+    let progressPercent = (current / duration) * 100;
+    document.getElementById("progressBar").style.width = progressPercent + "%";
+
+    // actualizar tiempo
+    document.getElementById("current").innerText = formatTime(current);
+    document.getElementById("duration").innerText = formatTime(duration);
+});
+
+function formatTime(time){
+    let minutes = Math.floor(time / 60);
+    let seconds = Math.floor(time % 60);
+
+    if(seconds < 10) seconds = "0" + seconds;
+
+    return minutes + ":" + seconds;
+}
+
+function setProgress(e){
+    let width = e.currentTarget.clientWidth;
+    let clickX = e.offsetX;
+    let duration = audio.duration;
+
+    audio.currentTime = (clickX / width) * duration;
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
